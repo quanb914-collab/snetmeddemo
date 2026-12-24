@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SnetMed – Phòng khám đa khoa gia đình</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top"><span class="brand-mark">+</span>SnetMed</a>
+      <nav class="nav">
+        <a class="active" href="#top">Trang chủ</a>
+        <a href="#chuyen-khoa">Chuyên khoa</a>
+        <a href="#dat-lich">Liên hệ</a>
+        <a class="btn btn-primary btn-sm" href="#dat-lich">Đặt lịch khám</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <h1>Chăm sóc sức khỏe cho cả gia đình</h1>
+        <p>Bản trình diễn giao diện tĩnh trên GitHub Pages. Bản PHP (PDO) + MySQL đầy đủ nằm tại repo.</p>
+        <a class="btn btn-primary" href="#dat-lich">Đặt lịch khám</a>
+      </div>
+      <div class="art-box mint">
+        <div class="svg-wrap">
+          <svg viewBox="0 0 220 140" role="img">
+            <circle cx="62" cy="54" r="24" fill="#fff" opacity=".92"/>
+            <path d="M24 116c6-22 24-34 38-34s32 12 38 34" fill="#fff" opacity=".92"/>
+            <rect x="128" y="34" width="66" height="66" rx="16" fill="#fff" opacity=".18"/>
+            <path d="M161 48v38M142 67h38" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+          </svg>
+          <span class="svg-caption">Đội ngũ y bác sĩ SnetMed</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tint" id="chuyen-khoa">
+    <div class="container">
+      <h2 class="section-title">Chuyên khoa nổi bật</h2>
+      <div class="grid-4">
+        <article class="card"><div class="art-box"><div class="svg-wrap"><span class="svg-caption">Nội tổng quát</span></div></div><div class="card-body"><h3 class="card-title">Nội tổng quát</h3><p class="card-text">Khám và quản lý bệnh lý nội khoa.</p></div></article>
+        <article class="card"><div class="art-box"><div class="svg-wrap"><span class="svg-caption">Ngoại khoa</span></div></div><div class="card-body"><h3 class="card-title">Ngoại khoa</h3><p class="card-text">Tư vấn và can thiệp ngoại khoa.</p></div></article>
+        <article class="card"><div class="art-box"><div class="svg-wrap"><span class="svg-caption">Nhi khoa</span></div></div><div class="card-body"><h3 class="card-title">Nhi khoa</h3><p class="card-text">Theo dõi sức khỏe trẻ em.</p></div></article>
+        <article class="card"><div class="art-box"><div class="svg-wrap"><span class="svg-caption">Sản phụ khoa</span></div></div><div class="card-body"><h3 class="card-title">Sản phụ khoa</h3><p class="card-text">Chăm sóc thai sản và phụ khoa.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="dat-lich">
+    <div class="container">
+      <h2 class="section-title">Liên hệ và đặt lịch</h2>
+      <div class="booking-grid">
+        <form class="form-card" id="static-booking-form">
+          <div class="form-grid">
+            <div class="field"><label>Họ và tên</label><input name="fullname" required /></div>
+            <div class="field"><label>Số điện thoại</label><input name="phone" required /></div>
+            <div class="field"><label>Chuyên khoa</label><select name="specialty"><option>Nội tổng quát</option><option>Ngoại khoa</option><option>Nhi khoa</option><option>Sản phụ khoa</option></select></div>
+            <div class="field"><label>Ngày khám</label><input name="date" type="date" /></div>
+          </div>
+          <button class="btn btn-primary" type="submit" style="width:100%">Xác nhận đặt lịch (Demo tĩnh)</button>
+          <p class="card-text" id="static-booking-status" style="margin-top:10px"></p>
+        </form>
+        <div class="map-mock">
+          <div>
+            <strong>Văn phòng đại diện Snettech tại Việt Nam</strong>
+            <p class="card-text">Tầng 1, V11-B09, Khu đô thị mới An Hưng, Phường Dương Nội, Hà Đông, Hà Nội</p>
+            <p class="card-text">Hotline: 0383.697.284 · JP: 070-3850-5733 / 080-5685-6868</p>
+            <p class="card-text">vp.snettech@gmail.com · https://snettech.com · facebook.com/snettech</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand" style="color:#fff;margin-bottom:8px"><span class="brand-mark">+</span>SnetMed</div>
+        <p>Phòng khám đa khoa vì sức khỏe gia đình. © 2026 SnetMed — SNETTECH.</p>
+      </div>
+      <div><h4>Liên hệ</h4><ul><li>Tầng 1, V11-B09, Khu đô thị mới An Hưng, Phường Dương Nội, Hà Đông, Hà Nội</li><li>Hotline: 0383.697.284</li><li>vp.snettech@gmail.com</li></ul></div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('static-booking-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('static-booking-status').textContent = 'Bản GitHub Pages chỉ là bản trình diễn tĩnh; đặt lịch lưu MySQL chạy trên XAMPP/hosting PHP.';
+    });
+  </script>
+</body>
+</html>
