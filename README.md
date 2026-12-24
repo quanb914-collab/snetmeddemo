@@ -1,21 +1,10 @@
-# SnetMed
+# SnetMed (Static Demo)
 
-Bản dựng demo cổng thông tin & đặt lịch khám cho người dùng xây dựng bằng PHP (PDO), MySQL, CSS và JavaScript thuần, chạy trên XAMPP.
+Bản tĩnh HTML/CSS/JS cho SnetMed, dùng SVG tượng trưng (không cần ảnh ngoài) và `localStorage` để mô phỏng đặt lịch. Tương thích GitHub Pages và InfinityFree.
 
-## Cấu trúc thư mục
+## Cấu trúc
 
-```text
-SnetMed/
-├── api/
-│   ├── book.php
-│   └── config.php
-├── assets/
-│   ├── css/
-│   │   └── style.css
-│   └── js/
-│       └── main.js
-├── index.php
-├── gioi-thieu.php
-├── chuyen-khoa.php
-├── tin-tuc.php
-└── lien-he.php
+- `config/config.js`
+- `assets/css/style.css`
+- `assets/js/app.js`
+- `index.html`, `gioi-thieu.html`, `chuyen-khoa.html`, `tin-tuc.html`, `lien-he.html`

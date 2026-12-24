@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Liên hệ và đặt lịch – SnetMed</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">+</span>SnetMed</a>
+      <button class="nav-toggle" type="button" aria-label="Mở menu">☰</button>
+      <nav class="nav">
+        <a href="index.html">Trang chủ</a>
+        <a href="gioi-thieu.html">Giới thiệu</a>
+        <a href="chuyen-khoa.html">Chuyên khoa</a>
+        <a href="tin-tuc.html">Tin tức</a>
+        <a class="active" href="lien-he.html">Liên hệ</a>
+        <a class="btn btn-primary btn-sm" href="#dat-lich">Đặt lịch khám</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>Liên hệ &amp; đặt lịch khám</h1>
+        <p>Gửi thông tin đặt lịch tạm trên trình duyệt hoặc liên hệ trực tiếp văn phòng Snettech.</p>
+        <a class="btn btn-primary" href="#dat-lich">Đi tới form đặt lịch</a>
+      </div>
+      <div class="art-box mint" data-art="map" data-label="Hà Đông, Hà Nội"></div>
+    </div>
+  </section>
+
+  <section class="section section-tint" id="dat-lich">
+    <div class="container">
+      <h2 class="section-title">Form đặt lịch &amp; địa chỉ</h2>
+      <div class="booking-grid">
+        <form class="form-card" id="booking-form">
+          <div class="form-grid">
+            <div class="field"><label>Họ và tên</label><input name="fullname" required /></div>
+            <div class="field"><label>Số điện thoại</label><input name="phone" required /></div>
+            <div class="field"><label>Chuyên khoa</label><select name="specialty" id="specialty-select"><option value="">Chọn chuyên khoa</option></select></div>
+            <div class="field"><label>Ngày khám</label><input name="date" type="date" /></div>
+            <div class="field"><label>Giờ khám</label><select name="time"><option value="">Chọn giờ</option><option>08:00</option><option>09:30</option><option>14:00</option><option>16:00</option></select></div>
+          </div>
+          <div class="field"><label>Ghi chú</label><textarea name="note" rows="3"></textarea></div>
+          <button class="btn btn-primary" type="submit" style="width:100%">Xác nhận đặt lịch</button>
+          <p class="card-text" id="booking-status" style="margin-top:10px"></p>
+          <div class="booking-list" id="booking-list"></div>
+        </form>
+        <div class="map-mock">
+          <div>
+            <div class="art-box" style="height:auto;background:none" data-art="map"></div>
+            <div id="contact-info-box"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Câu hỏi thường gặp</h2>
+      <div class="grid-3">
+        <div class="info-card"><strong>Đặt lịch trên GitHub Pages có lưu DB không?</strong><span class="card-text">Không, bản tĩnh lưu tạm ở localStorage của trình duyệt để demo.</span></div>
+        <div class="info-card"><strong>Có thể đổi chuyên khoa trước khi khám không?</strong><span class="card-text">Có, gọi hotline 0383.697.284 để điều chỉnh khung giờ phù hợp.</span></div>
+        <div class="info-card"><strong>Văn phòng ở đâu?</strong><span class="card-text">Tầng 1, V11-B09, KĐT An Hưng, Dương Nội, Hà Đông, Hà Nội.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><div class="brand" style="color:#fff;margin-bottom:8px"><span class="brand-mark">+</span>SnetMed</div><p>© 2026 SnetMed — SNETTECH.</p></div>
+      <div><h4>Khám phá</h4><ul><li><a href="index.html">Trang chủ</a></li><li><a href="gioi-thieu.html">Giới thiệu</a></li><li><a href="chuyen-khoa.html">Chuyên khoa</a></li><li><a href="tin-tuc.html">Tin tức</a></li></ul></div>
+      <div><h4>Chuyên khoa</h4><ul><li><a href="chuyen-khoa.html">Nội tổng quát</a></li><li><a href="chuyen-khoa.html">Nhi khoa</a></li></ul></div>
+      <div><h4>Liên hệ</h4><ul><li>Tầng 1, V11-B09, KĐT An Hưng, Dương Nội, Hà Đông, Hà Nội</li><li>Hotline: 0383.697.284</li><li>vp.snettech@gmail.com</li></ul></div>
+    </div>
+  </footer>
+  <script src="config/config.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

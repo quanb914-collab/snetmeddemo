@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chuyên khoa – SnetMed</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">+</span>SnetMed</a>
+      <button class="nav-toggle" type="button" aria-label="Mở menu">☰</button>
+      <nav class="nav">
+        <a href="index.html">Trang chủ</a>
+        <a href="gioi-thieu.html">Giới thiệu</a>
+        <a class="active" href="chuyen-khoa.html">Chuyên khoa</a>
+        <a href="tin-tuc.html">Tin tức</a>
+        <a href="lien-he.html">Liên hệ</a>
+        <a class="btn btn-primary btn-sm" href="lien-he.html#dat-lich">Đặt lịch khám</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>Chuyên khoa SnetMed</h1>
+        <p>Lọc nhanh theo từng chuyên khoa, xem phạm vi thăm khám và chuyển thẳng sang form đặt lịch.</p>
+        <a class="btn btn-primary" href="lien-he.html#dat-lich">Đặt lịch khám</a>
+      </div>
+      <div class="art-box mint" data-art="noi-tong-quat" data-label="Liên chuyên khoa"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Danh sách chuyên khoa</h2>
+      <div class="filters" data-target="spec-grid">
+        <button class="filter-btn active" type="button" data-filter="all">Tất cả</button>
+        <button class="filter-btn" type="button" data-filter="noi-tong-quat">Nội tổng quát</button>
+        <button class="filter-btn" type="button" data-filter="ngoai-khoa">Ngoại khoa</button>
+        <button class="filter-btn" type="button" data-filter="nhi-khoa">Nhi khoa</button>
+        <button class="filter-btn" type="button" data-filter="san-phu-khoa">Sản phụ khoa</button>
+      </div>
+      <div class="grid-3" id="spec-grid">
+        <article class="card" data-category="noi-tong-quat"><div class="art-box" data-art="noi-tong-quat" data-label="Nội tổng quát"></div><div class="card-body"><h3 class="card-title">Nội tổng quát</h3><p class="card-text">Khám và quản lý bệnh lý nội khoa.</p><div class="card-actions"><button class="btn btn-outline btn-sm" type="button" data-title="Nội tổng quát" data-detail="Tầm soát huyết áp, mỡ máu, tiểu đường, rối loạn giấc ngủ và tư vấn phác đồ duy trì.">Xem chi tiết</button><a class="btn btn-primary btn-sm" href="lien-he.html?chuyen-khoa=N%E1%BB%99i%20t%E1%BB%95ng%20qu%C3%A1t#dat-lich">Đặt lịch</a></div></div></article>
+        <article class="card" data-category="ngoai-khoa"><div class="art-box" data-art="ngoai-khoa" data-label="Ngoại khoa"></div><div class="card-body"><h3 class="card-title">Ngoại khoa</h3><p class="card-text">Tư vấn và can thiệp ngoại khoa.</p><div class="card-actions"><button class="btn btn-outline btn-sm" type="button" data-title="Ngoại khoa" data-detail="Khám chấn thương phần mềm, u nang da, tiểu phẫu an toàn và theo dõi thay băng hậu phẫu.">Xem chi tiết</button><a class="btn btn-primary btn-sm" href="lien-he.html?chuyen-khoa=Ngo%E1%BA%A1i%20khoa#dat-lich">Đặt lịch</a></div></div></article>
+        <article class="card" data-category="nhi-khoa"><div class="art-box" data-art="nhi-khoa" data-label="Nhi khoa"></div><div class="card-body"><h3 class="card-title">Nhi khoa</h3><p class="card-text">Theo dõi sức khỏe trẻ em.</p><div class="card-actions"><button class="btn btn-outline btn-sm" type="button" data-title="Nhi khoa" data-detail="Khám hô hấp, tiêu hóa, dị ứng thời tiết, tư vấn dinh dưỡng và lịch tiêm chủng.">Xem chi tiết</button><a class="btn btn-primary btn-sm" href="lien-he.html?chuyen-khoa=Nhi%20khoa#dat-lich">Đặt lịch</a></div></div></article>
+        <article class="card" data-category="san-phu-khoa"><div class="art-box" data-art="san-phu-khoa" data-label="Sản phụ khoa"></div><div class="card-body"><h3 class="card-title">Sản phụ khoa</h3><p class="card-text">Chăm sóc thai sản và phụ khoa.</p><div class="card-actions"><button class="btn btn-outline btn-sm" type="button" data-title="Sản phụ khoa" data-detail="Khám thai định kỳ, tầm soát phụ khoa, tư vấn tiền hôn nhân và chăm sóc sau sinh.">Xem chi tiết</button><a class="btn btn-primary btn-sm" href="lien-he.html?chuyen-khoa=S%E1%BA%A3n%20ph%E1%BB%A5%20khoa#dat-lich">Đặt lịch</a></div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tint">
+    <div class="container">
+      <h2 class="section-title">Thông tin chi tiết</h2>
+      <div class="info-card">
+        <p class="card-text" id="specialty-detail-text">Bấm "Xem chi tiết" trên từng chuyên khoa để xem nội dung.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Chuẩn bị trước khi đi khám</h2>
+      <div class="grid-3">
+        <div class="info-card"><strong>Giấy tờ &amp; hồ sơ cũ</strong><span class="card-text">Mang theo đơn thuốc, kết quả xét nghiệm hoặc sổ tiêm gần nhất.</span></div>
+        <div class="info-card"><strong>Liệt kê triệu chứng</strong><span class="card-text">Ghi lại thời điểm khởi phát, mức độ và thuốc đã tự dùng.</span></div>
+        <div class="info-card"><strong>Trang phục gọn gàng</strong><span class="card-text">Thuận tiện cho thăm khám lâm sàng và kiểm tra huyết áp.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><div class="brand" style="color:#fff;margin-bottom:8px"><span class="brand-mark">+</span>SnetMed</div><p>© 2026 SnetMed — SNETTECH.</p></div>
+      <div><h4>Khám phá</h4><ul><li><a href="index.html">Trang chủ</a></li><li><a href="gioi-thieu.html">Giới thiệu</a></li><li><a href="tin-tuc.html">Tin tức</a></li><li><a href="lien-he.html">Liên hệ</a></li></ul></div>
+      <div><h4>Chuyên khoa</h4><ul><li><a href="chuyen-khoa.html">Nội tổng quát</a></li><li><a href="chuyen-khoa.html">Nhi khoa</a></li></ul></div>
+      <div><h4>Liên hệ</h4><ul><li>Tầng 1, V11-B09, KĐT An Hưng, Dương Nội, Hà Đông, Hà Nội</li><li>Hotline: 0383.697.284</li><li>vp.snettech@gmail.com</li></ul></div>
+    </div>
+  </footer>
+  <script src="config/config.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
