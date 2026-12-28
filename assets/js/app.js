@@ -59,15 +59,28 @@
       const grid = document.getElementById(bar.dataset.target);
       if (!grid) return;
       const buttons = bar.querySelectorAll('.filter-btn');
-      const cards = grid.querySelectorAll('.card');
+      const cards = Array.from(grid.querySelectorAll('.card'));
+
+      const emptyMsg = document.createElement('div');
+      emptyMsg.className = 'empty-filter';
+      emptyMsg.textContent = 'Không có mục phù hợp với danh mục đã chọn.';
+      emptyMsg.style.display = 'none';
+      grid.appendChild(emptyMsg);
+
       buttons.forEach((btn) => {
         btn.addEventListener('click', () => {
           buttons.forEach((b) => b.classList.remove('active'));
           btn.classList.add('active');
           const filter = btn.dataset.filter;
+          let visibleCount = 0;
+
           cards.forEach((card) => {
-            card.style.display = (filter === 'all' || card.dataset.category === filter) ? '' : 'none';
+            const match = filter === 'all' || card.dataset.category === filter;
+            card.style.display = match ? '' : 'none';
+            if (match) visibleCount++;
           });
+
+          emptyMsg.style.display = visibleCount === 0 ? '' : 'none';
         });
       });
     });
@@ -89,6 +102,35 @@
     const statusEl = document.getElementById('booking-status');
     const STORAGE_KEY = CFG.storageKey || 'snetmed_demo_bookings';
 
+    const setStatus = (type, text) => {
+      if (!statusEl) return;
+      statusEl.className = `form-status show ${type}`;
+      statusEl.textContent = text;
+    };
+
+    const setFieldError = (input, msg) => {
+      if (!input) return;
+      const wrap =
+        input.closest('.field, .form-group, .form-field, .input-group') ||
+        (input.parentElement?.tagName === 'LABEL' ? input.parentElement : null) ||
+        input.parentElement;
+
+      input.style.borderColor = msg ? '#dc2626' : '';
+      input.style.background = msg ? '#fef2f2' : '';
+
+      if (!wrap) return;
+      let err = wrap.querySelector('.field-error');
+      if (!err) {
+        err = document.createElement('span');
+        err.className = 'field-error';
+        err.style.display = 'block';
+        err.style.marginTop = '4px';
+        wrap.appendChild(err);
+      }
+      wrap.classList.toggle('error', Boolean(msg));
+      err.textContent = msg || '';
+    };
+
     const renderList = () => {
       if (!listEl) return;
       const items = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
@@ -100,20 +142,79 @@
     renderList();
     if (!form) return;
 
+    const dateInput = form.querySelector('[name="date"]');
+    if (dateInput) {
+      dateInput.min = new Date().toISOString().split('T')[0];
+    }
+
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const fd = new FormData(form);
+
+      const nameEl = form.querySelector('[name="fullname"]');
+      const phoneEl = form.querySelector('[name="phone"]');
+      const specEl = form.querySelector('[name="specialty"]');
+      const timeEl = form.querySelector('[name="time"]');
+      const noteEl = form.querySelector('[name="note"]');
+
+      const fullname = (nameEl?.value || '').trim();
+      const phone = (phoneEl?.value || '').trim().replace(/[\s.-]/g, '');
+      const specialty = (specEl?.value || '').trim();
+      const date = (dateInput?.value || '').trim();
+      const time = (timeEl?.value || '').trim();
+      const note = (noteEl?.value || '').trim();
+
+      let isValid = true;
+
+      if (fullname.length < 2) {
+        setFieldError(nameEl, 'Vui lòng nhập họ và tên (tối thiểu 2 ký tự).');
+        isValid = false;
+      } else {
+        setFieldError(nameEl, '');
+      }
+
+      const phoneRegex = /^(0|\+84)(3|5|7|8|9)\d{8}$/;
+      if (!phoneRegex.test(phone)) {
+        setFieldError(phoneEl, 'Số điện thoại không hợp lệ (ví dụ: 0383697284).');
+        isValid = false;
+      } else {
+        setFieldError(phoneEl, '');
+      }
+
+      if (specEl && !specialty) {
+        setFieldError(specEl, 'Vui lòng chọn chuyên khoa.');
+        isValid = false;
+      } else if (specEl) {
+        setFieldError(specEl, '');
+      }
+
+      const todayStr = new Date().toISOString().split('T')[0];
+      if (!date) {
+        setFieldError(dateInput, 'Vui lòng chọn ngày khám.');
+        isValid = false;
+      } else if (date < todayStr) {
+        setFieldError(dateInput, 'Không thể chọn ngày trong quá khứ.');
+        isValid = false;
+      } else {
+        setFieldError(dateInput, '');
+      }
+
+      if (timeEl && !time) {
+        setFieldError(timeEl, 'Vui lòng chọn khung giờ.');
+        isValid = false;
+      } else if (timeEl) {
+        setFieldError(timeEl, '');
+      }
+
+      if (!isValid) {
+        setStatus('error', 'Vui lòng kiểm tra lại các trường thông tin màu đỏ.');
+        return;
+      }
+
       const items = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-      items.push({
-        fullname: String(fd.get('fullname') || '').trim(),
-        phone: String(fd.get('phone') || '').trim(),
-        specialty: String(fd.get('specialty') || '').trim(),
-        date: String(fd.get('date') || '').trim(),
-        time: String(fd.get('time') || '').trim(),
-        note: String(fd.get('note') || '').trim()
-      });
+      items.push({ fullname, phone, specialty, date, time, note, createdAt: new Date().toISOString() });
       localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-      if (statusEl) statusEl.textContent = 'Đã lưu lịch tạm trên trình duyệt (demo tĩnh).';
+
+      setStatus('success', `Đặt lịch thành công cho ${fullname} (${specialty}) vào ${date} lúc ${time}. Dữ liệu đã lưu tạm trên trình duyệt.`);
       form.reset();
       renderList();
     });

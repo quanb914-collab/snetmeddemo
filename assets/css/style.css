@@ -150,3 +150,44 @@ a { color: inherit; text-decoration: none; }
   .nav-toggle { display: inline-flex; }
   .hero-grid, .booking-grid, .grid-3, .grid-4, .form-grid, .footer-grid { grid-template-columns: 1fr; }
 }
+.field.error input,
+.field.error select,
+.field.error textarea {
+  border-color: #dc2626;
+  background: #fef2f2;
+}
+.field-error {
+  color: #dc2626;
+  font-size: 12px;
+  font-weight: 500;
+  min-height: 16px;
+}
+.form-status {
+  margin-top: 12px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  display: none;
+}
+.form-status.show { display: block; }
+.form-status.success {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+.form-status.error {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+.empty-filter {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 28px;
+  background: #fff;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: 14px;
+}
